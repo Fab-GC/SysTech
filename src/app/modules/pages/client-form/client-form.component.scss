@@ -1,0 +1,288 @@
+.banner {
+  display: flex;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #0ca1e8, #2195c6, #12478c);
+  .data-container {
+    color: white;
+    font-size: 14px;
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-left: 15px;
+    padding-bottom: 16px;
+    span {
+      display: block;
+    }
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      margin-top: 6px;
+    }
+  }
+  .image-container {
+    img {
+      width: 100%;
+    }
+  }
+}
+
+.label_option {
+  padding-left: 8px !important;
+}
+
+.checkbox-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+  width: 100%;
+  gap: 10px;
+}
+
+.grid_form {
+  margin-right: 0px !important;
+}
+
+.label_radio {
+  padding-left: 10px;
+}
+
+.container {
+  width: 93%;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #dcdcdc;
+  margin-top: 13px;
+  background-color: white;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.checkbox-item label {
+  margin-left: 8px; /* Espacio entre el checkbox y el texto */
+}
+
+.list_options {
+  width: 100%;
+}
+
+.tittle_direction {
+  font-size: 10px;
+}
+
+.list {
+  display: flex;
+}
+
+.list-title {
+  width: 50%;
+}
+
+.fila {
+  display: flex;
+  div {
+    width: 16%;
+    display: flex;
+  }
+}
+
+.signature-container {
+  border: 0px !important;
+}
+
+img {
+  width: 100%;
+}
+
+.form-content {
+  padding: 20px;
+  div {
+    margin-top: 1rem;
+  }
+}
+.si-input {
+  display: flex;
+  gap: 1rem;
+}
+
+.radio-container {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.radio-container-sm {
+  display: flex;
+  flex-direction: column;
+}
+.showSm {
+  display: none !important;
+}
+.showSmImage {
+  display: none !important;
+}
+.upload-btn {
+  width: 23%;
+  background-color: #06a1e6;
+  border-radius: 26px;
+  margin-bottom: 20px;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+}
+.container-table-sm {
+  margin-bottom: 1rem;
+}
+
+.table {
+  margin-top: 15px !important;
+}
+
+.fila {
+  border-bottom-color: #9ea2a63d;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  padding-top: 0px;
+  margin-top: 0px !important;
+  padding-bottom: 11px !important;
+}
+
+.add_images {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tittle {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #d9d2d2;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.label_data {
+  padding-top: 10px;
+}
+
+@media only screen and (max-width: 767px) {
+  .container-table-sm {
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+  }
+
+  .tittle_direction_first {
+    margin-top: 20px;
+  }
+
+  .upload-btn {
+    width: 75%;
+  }
+
+  .hide {
+    display: none !important;
+  }
+  .showSm {
+    display: inherit !important;
+    width: 100%;
+  }
+
+  .showSmImage {
+    display: inherit !important;
+    width: 140px;
+  }
+
+  .container {
+    width: 95% !important;
+  }
+
+  .checkbox-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+}
+
+.form-error {
+  color: #c41515;
+  font-size: 11px;
+}
+
+.signature {
+  text-align: center;
+}
+
+input {
+  border: none !important;
+  border-bottom: 1px solid #d2d6d8 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  width: 100% !important;
+  padding: 5px 0 !important;
+  box-sizing: border-box !important;
+}
+
+.suggestions {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border: 1px solid #ddd;
+  max-height: 150px;
+  overflow-y: auto;
+  background: white;
+  z-index: 1000;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #f0f0f0;
+}
+
+.input-error {
+  border: 2px solid red;
+  background-color: #ffe6e6;
+}
+
+.input-error:focus {
+  outline: none;
+  box-shadow: 0px 0px 5px red;
+}
+
+.form-error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.p-inputtext {
+  padding-left: 13px !important;
+}
+
+.container-div {
+  margin-top: 100px;
+}

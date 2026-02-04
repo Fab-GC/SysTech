@@ -1,0 +1,71 @@
+<div class="login">
+  <div class="login_form">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h3>Login</h3>
+
+      <!-- Login option (e.g., logo) -->
+      <div class="login_option">
+        <img src="assets/img/logo.png" alt="systech" class="systech" />
+      </div>
+
+      <!-- Email input -->
+      <div class="input_box">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          [ngClass]="{
+            'input-error': loginForm.get('email')?.invalid && formSubmitted
+          }"
+          placeholder="Ingresa email"
+        />
+        <span
+          class="form-error"
+          *ngIf="loginForm.get('email')?.errors?.['required'] && formSubmitted"
+        >
+          Email es requerido
+        </span>
+        <span
+          class="form-error"
+          *ngIf="loginForm.get('email')?.errors?.['email'] && formSubmitted"
+        >
+          Email inválido
+        </span>
+      </div>
+
+      <!-- Password input -->
+      <div class="input_box">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          [ngClass]="{
+            'input-error': loginForm.get('password')?.invalid && formSubmitted
+          }"
+          placeholder="Ingresa password"
+        />
+        <span
+          class="form-error"
+          *ngIf="loginForm.get('password')?.errors?.['required'] && formSubmitted"
+        >
+          Password es requerido
+        </span>
+        <span
+          class="form-error"
+          *ngIf="loginForm.get('password')?.errors?.['minlength'] && formSubmitted"
+        >
+          Password debe de tener al menos 6 dígitos
+        </span>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+      <!-- Login button -->
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+</div>

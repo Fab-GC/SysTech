@@ -1,0 +1,62 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+
+
+.ngx-spinner-overlay {
+  z-index: 2000 !important;
+}
+
+
+.p-inputtext {
+  width: 100%;
+}
+textarea {
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+}
+.p-dropdown {
+  width: 100%;
+}
+.p-calendar {
+  width: 100%;
+}
+.required {
+  color: #c41515;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #80808014;
+  /* background: linear-gradient(135deg, #1565c0, #ffffff); */
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-attachment: fixed;  
+} 
+
+
+.custom-menu {
+  width: auto; /* Evita que ocupe el 100% */
+  border: none; /* Elimina el borde */
+  box-shadow: none; /* Elimina cualquier sombra */
+}
+
+.custom-menu .p-menu {
+  border: none; /* Elimina el borde interno */
+  box-shadow: none; /* Elimina sombras adicionales */
+}
+
+.custom-menu .p-menu-list {
+  padding: 0; /* Ajusta el padding interno si es necesario */
+}
+
+.custom-menu .p-menuitem {
+  width: auto; /* Ajusta el ancho de cada elemento */
+}

@@ -1,0 +1,61 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <h1>Registro de servicios</h1>
+  <div class="mb-3">
+    <!-- Botón para retroceder a la página anterior -->
+    <p-button
+      type="button"
+      icon="pi pi-chevron-left"
+      (onClick)="prev()"
+      [disabled]="isFirstPage()"
+      styleClass="p-button-text"
+    ></p-button>
+    <!-- Botón para resetear la paginación -->
+    <p-button
+      type="button"
+      icon="pi pi-refresh"
+      (onClick)="reset()"
+      styleClass="p-button-text"
+    ></p-button>
+    <!-- Botón para avanzar a la siguiente página -->
+    <p-button
+      type="button"
+      icon="pi pi-chevron-right"
+      (onClick)="next()"
+      [disabled]="isLastPage()"
+      styleClass="p-button-text"
+    ></p-button>
+  </div>
+
+  <!-- Tabla para mostrar los datos -->
+  <p-table
+    [value]="customers"
+    [paginator]="false"
+    [rows]="rows"
+    [totalRecords]="totalRecords"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Cliente</th>
+        <th>Tipo de servicio</th>
+        <th>Email</th>
+        <th>Fecha</th>
+        <th>Pdf</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-customer>
+      <tr>
+        <td>{{ customer?.client ? customer.client : "N/A" }}</td>
+        <td>{{ customer?.serviceType ? customer.serviceType : "N/A" }}</td>
+        <td>{{ customer?.email ? customer.email : "N/A" }}</td>
+        <td>{{ customer?.date.toDate() | date: 'dd/MM/yyyy HH:mm':'America/Mexico_City' }}</td>
+        <td *ngIf="customer?.url">
+          <a [href]="customer?.url" target="_blank" rel="noopener noreferrer">
+            Abrir PDF
+          </a>
+        </td>
+        <td *ngIf="!customer?.url">N/A</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

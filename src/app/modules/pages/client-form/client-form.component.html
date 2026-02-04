@@ -1,0 +1,147 @@
+<app-navbar></app-navbar>
+
+<div
+  class="centered-container p-d-flex p-jc-center p-ai-center container container-div"
+>
+  <div>
+    <div class="banner">
+      <div class="col-12 md:col-10 data-container">
+        <span class="subtitle">REGISTRO DE CLIENTES</span>
+      </div>
+    </div>
+  </div>
+  <div class="form">
+    <div class="grid form-content" [formGroup]="form">
+      <!-- Razón Social -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="social"
+            formControlName="social"
+            [ngClass]="{
+              'input-error': form.get('social')?.invalid && formSubmitted
+            }"
+          />
+          <label for="social"
+            >Razón social<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('social')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <!-- RFC -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="rfc"
+            formControlName="rfc"
+            [ngClass]="{
+              'input-error': form.get('rfc')?.invalid && formSubmitted
+            }"
+          />
+          <label for="rfc">RFC<span class="required"> *</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('rfc')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <!-- Póliza -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="policy"
+            formControlName="policy"
+            [ngClass]="{
+              'input-error': form.get('policy')?.invalid && formSubmitted
+            }"
+          />
+          <label for="policy">Póliza<span class="required"> *</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('policy')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <!-- Dirección -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="address"
+            formControlName="address"
+            [ngClass]="{
+              'input-error': form.get('address')?.invalid && formSubmitted
+            }"
+          />
+          <label for="address">Dirección<span class="required"> *</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('address')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <!-- Email -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="email"
+            formControlName="email"
+            [ngClass]="{
+              'input-error': form.get('email')?.invalid && formSubmitted
+            }"
+          />
+          <label for="email">Email<span class="required"> *</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('email')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <!-- Tipo de Evento -->
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="event"
+            formControlName="event"
+            [ngClass]="{
+              'input-error': form.get('event')?.invalid && formSubmitted
+            }"
+          />
+          <label for="event"
+            >Tipo de evento<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('event')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+    </div>
+
+    <!-- Botón de Guardar -->
+    <div class="col-12 btn-container">
+      <button class="upload-btn" (click)="onSubmit()">Guardar cliente</button>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>

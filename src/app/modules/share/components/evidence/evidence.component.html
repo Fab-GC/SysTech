@@ -1,0 +1,64 @@
+<div class="grid">
+  <div class="col-12 upload-section" *ngIf="!showAdder">
+    <div class="upload-area" (click)="addEvidence()">
+      <i class="pi pi-plus" style="font-size: 1.5rem"></i>
+      <p class="p_text">Agregar Evidencia</p>
+    </div>
+  </div>
+
+  <div class="main-container" *ngIf="showAdder">
+    <div (click)="antes.click()">
+      <img [src]="antesImage?.dataUrl" *ngIf="antesImage?.dataUrl" />
+      <span *ngIf="!antesImage?.dataUrl">Antes</span>
+      <i class="pi pi-file-arrow-up" *ngIf="!antesImage?.dataUrl"></i>
+
+      <input
+        type="file"
+        #antes
+        (change)="onImageUploadAntes($event)"
+        multiple
+        accept="image/*"
+        style="display: none"
+      />
+    </div>
+    <div (click)="despues.click()">
+      <img [src]="despuesImage?.dataUrl" *ngIf="despuesImage?.dataUrl" />
+      <span *ngIf="!despuesImage?.dataUrl">Despues</span>
+      <i class="pi pi-file-arrow-up" *ngIf="!despuesImage?.dataUrl"></i>
+      <input
+        type="file"
+        #despues
+        (change)="onImageUploadDespues($event)"
+        multiple
+        accept="image/*"
+        style="display: none"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="invalidFiles.length > 0" class="col-12 error-message">
+    <p>Los siguientes archivos no son imágenes y no se cargaron:</p>
+    <ul>
+      <li *ngFor="let file of invalidFiles">{{ file }}</li>
+    </ul>
+  </div>
+
+  <div class="col-12 upload-section" *ngIf="showAdder">
+    <div class="upload-area" (click)="confirm()">
+      <p>Confirmar</p>
+    </div>
+  </div>
+
+  <div class="main-container" *ngFor="let item of images; let i = index">
+    <span>Evidencia {{ i + 1 }}</span>
+    <div>
+      <img [src]="item.antes?.dataUrl" />
+    </div>
+    <div>
+      <img [src]="item.despues?.dataUrl" />
+    </div>
+    <i class="pi pi-trash" (click)="removeImage(i)"></i>
+  </div>
+</div>
+
+<p-toast />

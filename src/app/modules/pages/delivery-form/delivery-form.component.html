@@ -1,0 +1,100 @@
+<app-navbar></app-navbar>
+
+<div
+  class="centered-container p-d-flex p-jc-center p-ai-center container container-div"
+>
+  <div>
+    <div class="banner">
+      <div class="col-12 md:col-10 data-container">
+        <span class="subtitle">ENTREGA DE PRODUCTO</span>
+      </div>
+    </div>
+  </div>
+  <div class="form">
+    <div class="grid form-content" [formGroup]="form">
+      <div class="col-12 md:col-7" style="position: relative">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="client"
+            formControlName="user"
+            (focus)="showOptions = true"
+            (blur)="hideOptions()"
+            autocomplete="off"
+            (input)="showOptions = true"
+          />
+          <label for="client"
+            >Nombre / Quién entrega<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+
+        <span
+          class="form-error"
+          *ngIf="form.get('client')?.errors?.['required'] && formSubmitted"
+        >
+          Es requerido
+        </span>
+      </div>
+
+      <div class="col-12 md:col-5">
+        <p-floatLabel>
+          <p-calendar inputId="date" formControlName="date" />
+          <label for="date">Fecha<span class="required">*</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('date')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <div class="col-12 md:col-7" style="position: relative">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="client"
+            formControlName="client"
+            (focus)="showOptions = true"
+            (blur)="hideOptions()"
+            autocomplete="off"
+            (input)="showOptions = true"
+          />
+          <label for="client"
+            >Nombre / Quién recibe<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+
+        <span
+          class="form-error"
+          *ngIf="form.get('client')?.errors?.['required'] && formSubmitted"
+        >
+          Es requerido
+        </span>
+      </div>
+
+      <div class="col-12">
+        <span class="add_images tittle">Foto de evidencia:</span>
+      </div>
+
+      <div class="col-12" *ngIf="checkImages">
+        <app-evidence
+          #images
+          (activeEvent)="activeEvent($event)"
+        ></app-evidence>
+      </div>
+
+      <div class="col-12 signature">
+        <label for="nombreQuienRecibe" class="add_images"
+          >Firma de quien recibe:
+        </label>
+        <app-signature-pad #signature></app-signature-pad>
+      </div>
+    </div>
+
+    <div class="col-12 btn-container">
+      <button class="upload-btn" (click)="send()">Guardar reporte</button>
+    </div>
+  </div>
+</div>
+
+<p-toast />

@@ -1,0 +1,35 @@
+<div class="grid">
+  <div class="col-12 upload-section">
+    <div class="upload-area" (click)="fileInput.click()">
+      <p>Haz clic o arrastra una imagen aquí para subirla</p>
+    </div>
+    <input
+      type="file"
+      #fileInput
+      (change)="onImageUpload($event)"
+      multiple
+      accept="image/*"
+      style="display: none;"
+    />
+  </div>
+
+  <div *ngIf="invalidFiles.length > 0" class="col-12 error-message">
+    <p>Los siguientes archivos no son imágenes y no se cargaron:</p>
+    <ul>
+      <li *ngFor="let file of invalidFiles">{{ file }}</li>
+    </ul>
+  </div>
+
+  <div *ngIf="images.length > 0" class="col-12 image-list">
+    <div *ngFor="let image of images; let i = index" class="image-item">
+      <img [src]="image.dataUrl" class="image-preview">
+      <div class="image-info">
+        <!-- <span>Nombre: {{ image.name }}</span> -->
+        <span>Tamaño: {{ image.size | number }} bytes</span>
+      </div>
+      <button class="delete-btn" (click)="removeImage(i)">Eliminar</button>
+    </div>
+  </div>
+
+
+</div>

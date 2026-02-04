@@ -1,0 +1,352 @@
+<app-navbar></app-navbar>
+
+<div class="centered-container p-d-flex p-jc-center p-ai-center container container-div">
+  <div>
+    <div class="banner">
+      <div class="col-12 md:col-10 data-container">
+        <span class="subtitle">REPORTE DE SERVICIOS</span>
+      </div>
+    </div>
+  </div>
+  <div class="form">
+    <div class="grid form-content" [formGroup]="form">
+      <div class="col-12 md:col-8" style="position: relative">
+        <p-floatLabel>
+          <input
+            pInputText
+            id="client"
+            formControlName="client"
+            (focus)="showOptions = true"
+            (blur)="hideOptions()"
+            autocomplete="off"
+            (input)="showOptions = true"
+          />
+          <label for="client">Cliente<span class="required"> *</span></label>
+        </p-floatLabel>
+
+        <div
+          *ngIf="showOptions && clientOptions.length > 0"
+          class="suggestions"
+        >
+          <div
+            *ngFor="let option of clientOptions"
+            (click)="selectOption(option)"
+            class="suggestion-item"
+          >
+            {{ option.social }}
+          </div>
+        </div>
+
+        <span
+          class="form-error"
+          *ngIf="form.get('client')?.errors?.['required'] && formSubmitted"
+        >
+          Es requerido
+        </span>
+      </div>
+      <div class="col-12 md:col-4">
+        <p-floatLabel>
+          <p-calendar inputId="date" formControlName="date" />
+          <label for="date">Fecha<span class="required">*</span></label>
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('date')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+      <div class="col-12 md:col-8">
+        <p-floatLabel>
+          <textarea
+            id="address"
+            rows="5"
+            cols="30"
+            formControlName="address"
+            pInputTextarea
+          >
+          </textarea>
+          <label for="address">Dirección<span class="required"> *</span></label>
+          <span
+            class="form-error"
+            *ngIf="form.get('address')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </p-floatLabel>
+      </div>
+
+      <div class="col-12 md:col-4">
+        <p-floatLabel>
+          <input pInputText id="periodo" formControlName="period" />
+          <label for="periodo">Periodo<span class="required"> *</span></label>
+          <span
+            class="form-error"
+            *ngIf="form.get('period')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </p-floatLabel>
+      </div>
+
+      <div class="col-12">
+        <p-floatLabel>
+          <input pInputText id="falla" formControlName="email" />
+          <label for="falla">E-mail</label>
+        </p-floatLabel>
+      </div>
+
+      <div class="col-12 md:col-12">
+        <p-floatLabel>
+          <input pInputText id="falla" formControlName="serviceType" />
+          <label for="falla"
+            >Tipo de Servicio<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('serviceType')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <div class="col-12">
+        <p-floatLabel>
+          <input pInputText id="falla" formControlName="failure" />
+          <label for="falla"
+            >Falla reportada<span class="required"> *</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('failure')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+      <div class="col-12">
+        <p-floatLabel>
+          <textarea
+            id="equipmentData"
+            rows="5"
+            cols="30"
+            formControlName="equipmentData"
+            pInputTextarea
+          >
+          </textarea>
+          <label for="equipmentData"
+            >Equipo Marca, Modelo, N/S<span class="required"> *</span></label
+          >
+          <span
+            class="form-error"
+            *ngIf="form.get('equipmentData')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </p-floatLabel>
+      </div>
+      <div class="col-12 list">
+        <div class="list_options">
+          <span class="tittle"
+            >Trabajos básicos<span class="required"> *</span></span
+          >
+          <div class="checkbox-container">
+            <div *ngFor="let item of jobs" class="checkbox-item">
+              <p-checkbox
+                value="{{ item }}"
+                formControlName="jobs"
+                inputId="{{ item }}"
+              ></p-checkbox>
+              <label for="{{ item }}">{{ item }}</label>
+            </div>
+          </div>
+          <span
+            class="form-error"
+            *ngIf="form.get('jobs')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </div>
+      </div>
+
+      <div class="col-12 table hide">
+        <div class="fila">
+          <div></div>
+          <div
+            *ngFor="let item of tableRadios; let i = index"
+            class="radio-container"
+          >
+            {{ item }}
+          </div>
+        </div>
+        <div class="fila" *ngFor="let tableItem of table">
+          <div>{{ tableItem.label }}</div>
+          <div *ngFor="let item2 of tableRadios" class="radio-container">
+            <p-radioButton
+              name="{{ tableItem.control }}"
+              value="{{ item2 }}"
+              formControlName="{{ tableItem.control }}"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 showSm radio-container-sm">
+        <div *ngFor="let item of table" class="container-table-sm">
+          {{ item.label }}
+          <div class="options">
+            <div *ngFor="let item2 of tableRadios" class="">
+              <p-radioButton
+                name="{{ item.control }}"
+                value="{{ item2 }}"
+                formControlName="{{ item.control }}"
+              />
+              <label class="label_radio">{{ item2 }}</label>
+            </div>
+          </div>
+          <hr />
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 list">
+        <div>
+          <span class="tittle"
+            >Requiere soporte 3er nivel<span class="required">*</span></span
+          >
+          <div>
+            <p-radioButton
+              name="support3level"
+              value="false"
+              formControlName="support3level"
+            ></p-radioButton>
+            <label class="label_option">No</label>
+          </div>
+          <div class="si-input">
+            <div>
+              <p-radioButton
+                name="support3level"
+                value="true"
+                formControlName="support3level"
+              ></p-radioButton>
+              <label class="label_option">Si</label>
+            </div>
+          </div>
+          <span
+            class="form-error"
+            *ngIf="form.get('support3level')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 list">
+        <div>
+          <span class="tittle"
+            >Requiere cotización<span class="required">*</span></span
+          >
+
+          <div>
+            <p-radioButton
+              name="cotizacion"
+              value="false"
+              formControlName="cotizacion"
+            />
+            <label class="label_option">No</label>
+          </div>
+          <div class="si-input">
+            <div>
+              <p-radioButton
+                name="cotizacion"
+                value="true"
+                formControlName="cotizacion"
+              />
+              <label class="label_option">Si</label>
+            </div>
+            <p-floatLabel class="label_data">
+              <input pInputText id="falla" formControlName="cotizacionDetail" />
+              <label for="falla">Num partes</label>
+            </p-floatLabel>
+          </div>
+          <span
+            class="form-error"
+            *ngIf="form.get('cotizacion')?.errors?.['required'] && formSubmitted"
+            >Es requerido</span
+          >
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="form.get('support3level')?.value === 'true'">
+        <p-floatLabel>
+          <textarea
+            id="osbv"
+            rows="3"
+            cols="30"
+            pInputTextarea
+            formControlName="support3levelDetail"
+          >
+          </textarea>
+          <label for="osbv">Detalla</label>
+        </p-floatLabel>
+      </div>
+
+      <div class="col-12">
+        <p-floatLabel>
+          <textarea
+            id="osbv"
+            rows="5"
+            cols="30"
+            pInputTextarea
+            formControlName="osbv"
+          >
+          </textarea>
+          <label for="osbv">Observaciones</label>
+        </p-floatLabel>
+      </div>
+
+      <div class="col-12">
+        <p-floatLabel>
+          <input pInputText id="falla" formControlName="nextService" />
+          <label for="falla"
+            >Proximo servicio<span class="required">*</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('nextService')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <div class="col-12">
+        <p-floatLabel>
+          <input pInputText id="falla" formControlName="responsibleTech" />
+          <label for="falla"
+            >Tecnico encargado de servicio<span class="required">*</span></label
+          >
+        </p-floatLabel>
+        <span
+          class="form-error"
+          *ngIf="form.get('responsibleTech')?.errors?.['required'] && formSubmitted"
+          >Es requerido</span
+        >
+      </div>
+
+      <div class="col-12">
+        <span class="add_images tittle"
+          >Añexar fotos de tareas realizadas:</span
+        >
+      </div>
+
+      <div class="col-12" *ngIf="checkImages">
+        <app-evidence #images (activeEvent)="activeEvent($event)"></app-evidence>
+      </div>
+
+      <div class="col-12 signature">
+        <label for="nombreQuienRecibe" class="add_images"
+          >Firma de quien recibe:
+        </label>
+        <app-signature-pad #signature></app-signature-pad>
+      </div>
+    </div>
+
+    <div class="col-12 btn-container">
+      <button class="upload-btn" (click)="send()">Guardar reporte</button>
+    </div>
+  </div>
+</div>
+
+<p-toast />

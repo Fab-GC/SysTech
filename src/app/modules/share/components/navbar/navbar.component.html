@@ -1,0 +1,23 @@
+<p-sidebar
+  [(visible)]="visibleSidebar"
+  position="left"
+  [baseZIndex]="10000"
+  class="custom-sidebar"
+>
+  <img src="assets/img/logo.png" alt="logo" class="logo"/>
+  <p-menu [model]="menuItems" class="custom-menu"></p-menu>
+</p-sidebar>
+
+<nav class="navbar">
+  <button
+    pButton
+    type="button"
+    icon="pi pi-bars"
+    (click)="showSidebar()"
+    class="custom-button"
+  ></button>
+
+  <div class="navbar-brand">
+    <img src="assets/img/logo.png" alt="Logo" class="navbar-logo" />
+  </div>
+</nav>
